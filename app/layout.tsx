@@ -9,6 +9,7 @@ import { FloatingSupport } from "@/components/support/FloatingSupport";
 import { LANDING_DESCRIPTION, LANDING_TITLE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import "./checkout.css";
+import "./desktop-confirmation.css";
 
 const manrope = localFont({ src: "../public/assets/manrope-variable.ttf", variable: "--font-manrope", weight: "200 800", display: "swap" });
 const bethany = localFont({ src: "../public/assets/bethany-elingston.otf", variable: "--font-bethany", weight: "400", display: "swap" });

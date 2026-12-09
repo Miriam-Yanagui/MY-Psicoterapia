@@ -7,7 +7,7 @@ export function MobileScreen({ children, className = "", fullViewport = false, f
   if (fullViewport) return <main className={`mobile-screen mobile-screen--full ${className}`}>{children}</main>;
   const desktopQuestion = questionScreens.includes(className);
   return (
-    <div className={`mobile-stage${fitViewport ? " mobile-stage--fitted" : ""}${desktopQuestion ? " desktop-question" : ""}`}>
+    <div className={`mobile-stage${fitViewport ? " mobile-stage--fitted" : ""}${desktopQuestion ? " desktop-question" : ""}${className === "f12" ? " desktop-journey" : ""}`}>
       <div className="mobile-sizer">
         {desktopQuestion && (
           <aside className="desktop-question-context" aria-label="Sobre el proceso de agenda">
