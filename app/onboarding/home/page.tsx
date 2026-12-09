@@ -14,7 +14,7 @@ export default function HomePage() {
             <source
               media="(min-width: 900px)"
               srcSet="/assets/home-portrait-780.webp 780w, /assets/home-portrait-1200.webp 1200w"
-              sizes="(min-width: 1450px) 590px, 43vw"
+              sizes="50vw"
             />
             <img
               className="f01-photo"

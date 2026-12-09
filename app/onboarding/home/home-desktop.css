@@ -5,21 +5,22 @@
 .f01 .f01-legal-home { position: absolute; inset: 804px 24px auto; }
 @media (min-width: 900px) {
   .mobile-stage--fitted:has(.f01) {
-    align-items: center;
-    padding: clamp(20px, 4vw, 64px);
+    align-items: flex-start;
+    padding: 0;
+    background: var(--color-cream);
   }
   .mobile-stage--fitted:has(.f01) .mobile-sizer {
-    width: min(100%, 1180px);
+    width: 100%;
     height: auto;
     max-height: none;
     overflow: visible;
-    margin-block: auto;
   }
   .mobile-screen.f01 {
     width: 100%;
     height: auto;
     flex: 1 1 auto;
-    border-radius: 30px;
+    border-radius: 0;
+    box-shadow: none;
     overflow: hidden;
   }
   .f01 > .screen-lift {
@@ -31,7 +32,7 @@
   .f01-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: min(72vh, 650px);
+    min-height: 100dvh;
   }
   .f01-portrait {
     grid-column: 2;
@@ -45,7 +46,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 29%;
+    object-position: 50% 15%;
   }
   .f01-curve-wrap { display: none; }
   .f01 .f01-content {
@@ -59,10 +60,11 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    padding: clamp(32px, 5vw, 78px);
+    padding-block: clamp(36px, 8vh, 92px);
+    padding-inline: clamp(40px, 8.5vw, 160px) clamp(28px, 4.5vw, 82px);
   }
   .f01 .f01-content > * { position: static; width: auto; height: auto; text-align: left; }
-  .f01 .f01-logo { width: 42px; height: 30px; margin-bottom: 24px; }
+  .f01 .f01-logo { width: 42px; height: 30px; margin-bottom: 22px; }
   .f01 .f01-eyebrow { margin-bottom: 10px; }
   .f01 .f01-accent { width: 37px; height: 3px; margin-bottom: 17px; }
   .f01 .f01-title {
