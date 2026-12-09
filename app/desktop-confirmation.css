@@ -1,0 +1,76 @@
+@media (min-width: 900px) {
+  .desktop-journey {
+    --journey-gutter: clamp(32px, 7vw, 120px);
+    --journey-space: clamp(20px, 4vw, 70px);
+    --journey-paper: #f2e5d5;
+  }
+  .mobile-stage.desktop-journey {
+    align-items: flex-start;
+    padding: 0;
+    background: var(--color-cream);
+  }
+  .desktop-journey .mobile-sizer {
+    width: 100%; height: auto; min-height: 100dvh; max-height: none;
+    margin: 0; overflow: visible;
+    border-radius: 0; box-shadow: none; align-items: stretch;
+  }
+  .desktop-journey:not(.desktop-question) .mobile-screen {
+    display: grid; width: 100%; flex: 1 1 auto; height: auto; min-height: 100dvh;
+    border-radius: 0; box-shadow: none; overflow: hidden; transform: none;
+    background: var(--color-cream);
+  }
+  .desktop-journey:not(.desktop-question) .mobile-screen > div:not(.cream-watermark) {
+    position: relative !important; inset: auto !important; height: auto !important; min-width: 0;
+  }
+  .desktop-journey .cream-watermark { display: none; }
+  .desktop-journey .mobile-screen h1 {
+    font-family: var(--font-bethany), serif; font-weight: 400;
+    font-size: clamp(36px, 4.4vw, 66px); line-height: 1.08; text-wrap: balance;
+  }
+  .desktop-journey .f12-eyebrow {
+    display: block; width: auto; height: auto; color: #94331f; font-weight: 800;
+    font-size: 12px; letter-spacing: .13em; line-height: 1.4; margin: 0; text-align: left;
+  }
+  .desktop-journey .f12 .f12-card {
+    position: relative; inset: auto; width: min(100%,1500px); min-height: 100dvh; height: auto;
+    margin: 0 auto; padding: var(--journey-space) var(--journey-gutter);
+    display: grid; align-content: center; align-items: start; align-self: stretch;
+    text-align: left; gap: 16px var(--journey-space); border-radius: 0; background: transparent;
+  }
+  .desktop-journey .f12 .f12-card > * {
+    position: relative; inset: auto; width: auto; height: auto; margin: 0; text-align: left;
+  }
+  .desktop-journey .f12 .f12-card { grid-template-columns: minmax(0,1fr) minmax(0,.82fr); }
+  .desktop-journey .f12 .f12-card > * { grid-column: 1; }
+  .desktop-journey .f12 .f12-card :is(.f12-description,.f12-whatsapp-help) { max-width: 50ch; font-size: 15px; }
+  .desktop-journey .f12 .f12-summary { grid-column: 2; grid-row: 2 / span 2; max-width: 420px; background: var(--journey-paper); }
+  .desktop-journey .f12 .f12-next { grid-column: 2; grid-row: 4 / span 2; max-width: 420px; overflow-wrap: anywhere; }
+  .desktop-journey .f12 .f12-whatsapp-help p { text-align: left; font-size: 13px; }
+  .desktop-journey .f12 .f12-whatsapp-button { width: min(100%, 300px); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .desktop-journey .mobile-screen * { scroll-behavior: auto !important; }
+  .desktop-journey * { animation-duration: .01ms !important; }
+}
+@media (min-width: 900px) {
+  .desktop-journey {
+    --journey-gutter: clamp(42px, 7vw, 106px);
+    --journey-space: clamp(34px, 5vw, 76px);
+    --journey-y: clamp(36px, 7dvh, 80px);
+    --journey-split: 54%;
+    --journey-columns: minmax(0, 54fr) minmax(0, 46fr);
+    --journey-backdrop: linear-gradient(90deg, var(--color-cream) 0 var(--journey-split), var(--journey-paper) var(--journey-split));
+  }
+  .desktop-journey .f12 .f12-card {
+    width: 100%; grid-template-columns: var(--journey-columns);
+    padding: var(--journey-y) var(--journey-gutter);
+  }
+  .desktop-journey .f12 .f12-card .f12-check { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; }
+  .desktop-journey .f12 .f12-card .f12-summary,
+  .desktop-journey .f12 .f12-card .f12-next { grid-row: auto; grid-column: 2; }
+  .desktop-journey .f12 .f12-card:has(.f12-summary) { grid-template-rows: repeat(4,auto); }
+  .desktop-journey .f12 .f12-card:has(.f12-summary) .f12-summary { grid-row: 2 / 4; }
+  .desktop-journey .f12 .f12-card:has(.f12-summary) .f12-next { grid-row: 4 / 6; }
+  .desktop-journey .f12 .f12-card .f12-next :is(h2,ol) { margin: 0 0 8px; }
+  .desktop-journey :is(button,a,input,textarea):focus-visible { outline: 2px solid #94331f; outline-offset: 3px; }
+}
