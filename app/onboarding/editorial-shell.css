@@ -21,12 +21,17 @@
   .editorial-stage :is(.desktop-journey,.desktop-confirmation) .mobile-sizer{min-height:var(--editorial-stage-min)}
   .editorial-stage :is(.desktop-journey,.desktop-confirmation):not(.desktop-question) .mobile-screen{min-height:var(--editorial-stage-min)}
   .editorial-stage :is(.f04,.f06,.f06b,.f08,.f09,.f12) :is(.f04-flow,.f06-card,.f06b-content,.f08-card,.f09-card,.f12-card){min-height:var(--editorial-stage-min)}
-  .editorial-stage .desktop-journey .f09 .f09-card{padding-top:46px;padding-bottom:46px}
+  .editorial-stage .desktop-journey .f09 .f09-card{padding-block:clamp(24px,5.5dvh,46px)}
   .editorial-stage .desktop-journey .f09 .f09-options{border:1px solid rgba(45,45,45,.15);background:var(--color-warm-white);padding:18px;border-radius:17px;align-self:center;box-shadow:0 8px 24px #2d2d2d0b}
   .editorial-stage .desktop-journey .f09 .f09-options::before{content:"";display:block;min-height:clamp(96px,12vw,170px);margin-bottom:5px;border-radius:10px;width:100%;justify-self:stretch;background:#634737 url("/assets/agenda-consultorio-v3.webp") center 88% / cover no-repeat}
   .editorial-stage .desktop-confirmation .f12 .f12-card{padding-top:46px;padding-bottom:46px}
   .editorial-stage .desktop-confirmation .f12 .f12-summary{border:1px solid rgba(45,45,45,.14);border-top:3px solid var(--color-orange)}
   .editorial-stage .f06b .f06b-testimonial-panel{isolation:isolate}
+}
+@media (min-width:900px) and (max-height:660px) {
+  .editorial-stage .desktop-journey .f09 .f09-card{padding-block:26px;align-content:start}
+  .editorial-stage .desktop-journey .f09 .calendar-days{grid-auto-rows:34px;row-gap:2px}
+  .editorial-stage .desktop-journey .f09 .f09-options::before{min-height:clamp(82px,17dvh,112px)}
 }
 @media (min-width:900px) {
   .editorial-stage .desktop-journey .f06b .screen-lift > .f06b-panel{background:linear-gradient(135deg,#29170e45,#29170e12),url("/assets/testimonio-consultorio-v3.webp") center 65% / cover no-repeat}

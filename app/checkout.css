@@ -49,3 +49,6 @@
 .checkout--details .checkout-continue{top:876px}
 .checkout--details .checkout-continue-arrow{top:891px}
 .checkout--details .checkout-privacy{top:935px}
+.checkout-check:checked{background:var(--color-warm-white)}
+.checkout-check:checked::after{border-color:#bf381c}
+.checkout-check:focus-visible{outline:2px solid currentColor;outline-offset:3px}
