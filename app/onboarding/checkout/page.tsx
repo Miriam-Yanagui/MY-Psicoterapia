@@ -41,8 +41,10 @@ export default function CheckoutPage() {
   const scrollDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const revealStartedRef = useRef(false);
 
+  // Browser autofill can supply a bare calling code (e.g. "52").
+  const countryCode = state.contact.countryCode.trim().replace(/^([1-9]\d{0,3})$/, "+$1");
   const contactValid = state.contact.consent && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email.trim())
-    && /^\+[1-9]\d{0,3}$/.test(state.contact.countryCode.trim()) && /^\d{7,14}$/.test(state.contact.phone.replace(/\D/g, ""));
+    && /^\+[1-9]\d{0,3}$/.test(countryCode) && /^\d{7,14}$/.test(state.contact.phone.replace(/\D/g, ""));
   const date = state.appointment?.date ?? null;
   const time = state.appointment?.time ?? null;
 
@@ -239,7 +241,7 @@ export default function CheckoutPage() {
     try {
       await saveBookingIntake({ name: state.name, emotion: state.emotion!, therapyExperience: state.therapyExperience!,
         goals: state.goals, goalsAdditionalNotes: state.goalsAdditionalNotes });
-      await saveBookingContact({ email: state.contact.email, countryCode: state.contact.countryCode,
+      await saveBookingContact({ email: state.contact.email, countryCode,
         phone: state.contact.phone, consented: state.contact.consent });
       trackFunnelEvent("contact_saved");
       const current = await recoverCurrentBooking();
