@@ -12,7 +12,7 @@ export function EditorialShell({ children }: { children: React.ReactNode }) {
   const isLegal = pathname === "/aviso-de-privacidad" || pathname === "/terminos";
   const index = pathname.endsWith("/schedule") ? 1 : /\/(checkout|confirmation)$/.test(pathname) ? 2 : isHome ? -1 : 0;
   return (
-    <div className="editorial-shell">
+    <div className={isHome ? "editorial-shell editorial-shell--home" : "editorial-shell"}>
       <header className="editorial-header">
         <div className="editorial-bar">
           <Link href="/onboarding/home" className="editorial-identity" aria-label="MY Psicoterapia, inicio">

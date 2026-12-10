@@ -132,3 +132,12 @@
   .editorial-stage .legal-content h2 { font-size: 20px; line-height: 1.35; margin: 33px 0 10px; }
   .editorial-stage .legal-content a { color: var(--editorial-deep-orange); text-underline-offset: 3px; }
 }
+
+/* The full-width hero and its desktop header share an outer gutter. */
+@media (min-width: 900px) {
+  .editorial-shell--home { --home-inline-gutter: clamp(40px, calc(18vw - 112px), min(8.5vw, 160px)); }
+  .editorial-shell--home .editorial-header .editorial-bar {
+    max-width: none;
+    padding-inline: var(--home-inline-gutter);
+  }
+}

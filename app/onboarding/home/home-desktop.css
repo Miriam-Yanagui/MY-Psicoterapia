@@ -62,7 +62,7 @@
     align-items: flex-start;
     justify-content: center;
     padding-block: clamp(36px, 8vh, 92px);
-    padding-inline: clamp(40px, 8.5vw, 160px) clamp(28px, 4.5vw, 82px);
+    padding-inline: var(--home-inline-gutter, clamp(40px, 8.5vw, 160px)) clamp(28px, 4.5vw, 82px);
   }
   .f01 .f01-content > * { position: static; width: auto; height: auto; text-align: left; }
   .f01 .f01-logo { width: 42px; height: 30px; margin-bottom: 22px; }
