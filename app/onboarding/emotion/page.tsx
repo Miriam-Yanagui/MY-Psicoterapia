@@ -30,6 +30,7 @@ export default function EmotionPage() {
         </div>
         <div className="question-responses">
         <div className="emotion-options">{emotions.map((emotion) => <EmotionOption key={emotion} emotion={emotion} selected={state.emotion === emotion} onSelect={() => dispatch({ type: "selectEmotion", emotion })} />)}</div>
+        </div>
         <FlowNav
           backHref={routes.name}
           disabled={!state.emotion}
@@ -38,7 +39,6 @@ export default function EmotionPage() {
             router.push(routes.pause);
           }}
         />
-        </div>
       </section>
       </ScreenLift>
     </PageTransition>
