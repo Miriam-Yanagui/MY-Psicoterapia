@@ -257,7 +257,7 @@ export default function SchedulePage() {
     <ScreenLift contentBottom={772} maxLift={60}>
     <section className="f09-card" aria-labelledby="schedule-title">
       <p className="f09-eyebrow">AGENDA TU SESIÓN</p>
-      <h1 id="schedule-title">Elige un momento<br />para ti</h1>
+      <h1 id="schedule-title">Elige un momento{" "}<br />para ti</h1>
       <p className="f09-meet"><span>Tu sesión será por</span><Image src="/assets/google-meet-lockup.svg" alt="Google Meet" width={93} height={15} /></p>
       <Calendar
         year={visibleMonth.year}
