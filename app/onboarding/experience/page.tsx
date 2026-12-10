@@ -29,12 +29,12 @@ export default function ExperiencePage() {
         </div>
         <div className="question-responses">
         <div className="experience-options">{experiences.map((experience) => <ExperienceOption key={experience} value={experience} selected={state.therapyExperience === experience} onSelect={() => dispatch({ type: "selectExperience", experience })} />)}</div>
+        </div>
         <FlowNav
           backHref={routes.pause}
           disabled={!state.therapyExperience}
           onContinue={() => router.push(routes.goals)}
         />
-        </div>
       </section>
       </ScreenLift>
     </PageTransition>

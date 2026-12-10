@@ -48,13 +48,13 @@ export default function GoalsPage() {
           <label className="f07-notes-label" htmlFor="goals-notes">Hay algo más que quiero contar</label>
           <textarea id="goals-notes" className="f07-notes-input" placeholder="Opcional…" value={state.goalsAdditionalNotes} onChange={(e) => dispatch({ type: "setGoalsAdditionalNotes", notes: e.target.value })} rows={3} />
         </div>
+        </div>
         <FlowNav
           className="f07-button"
           backHref={routes.experience}
           disabled={state.goals.length === 0}
           onContinue={() => router.push(routes.testimonial)}
         />
-        </div>
       </section>
       </ScreenLift>
     </motion.div>

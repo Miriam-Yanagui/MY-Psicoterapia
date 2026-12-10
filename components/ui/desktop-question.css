@@ -114,8 +114,9 @@
   .desktop-journey.desktop-choice-question .mobile-screen :is(.f03-card,.f05-card,.f07-card) {
     display: grid;
     grid-template-columns: minmax(0, calc(54vw - var(--journey-gutter))) minmax(0, 1fr);
-    align-items: center;
-    gap: 0;
+    grid-template-rows: max-content minmax(48px, 1fr);
+    align-items: start;
+    gap: 16px 0;
     max-width: none;
   }
   .desktop-choice-question .question-intro,
@@ -125,13 +126,16 @@
     min-width: 0;
     gap: 14px;
   }
-  .desktop-choice-question .question-intro { align-self: start; padding-inline-end: clamp(20px, 5vw, 88px); }
+  .desktop-choice-question .question-intro { grid-column: 1; grid-row: 1; padding-inline-end: clamp(20px, 5vw, 88px); }
   .desktop-choice-question .question-responses {
+    grid-column: 2; grid-row: 1 / span 2;
     padding-inline-start: clamp(24px, 5vw, 100px);
     max-width: 740px;
   }
   .desktop-choice-question .question-responses .experience-options { max-width: 540px; }
-  .desktop-choice-question .question-responses .flow-nav { margin-top: 3px; }
+  .desktop-choice-question .mobile-screen .flow-nav {
+    grid-column: 1; grid-row: 2; margin-top: 0;
+  }
   .desktop-choice-question .question-responses .goal-option { height: auto; }
   .desktop-choice-question .question-responses .emotion-option { min-height: 54px; }
   .desktop-choice-question .question-responses .experience-option { height: auto; min-height: 56px; padding: 14px 38px; }
