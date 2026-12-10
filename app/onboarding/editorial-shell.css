@@ -86,11 +86,11 @@
 /* Desktop legal pages are part of the same scroll and visual system. */
 @media (min-width: 900px) {
   .editorial-stage .legal-stage {
-    padding: clamp(48px, 7vw, 100px) clamp(32px, 7vw, 106px);
+    padding: clamp(48px, 7vw, 100px) var(--site-inline-gutter);
   }
   .editorial-stage .legal-page {
     width: min(100%, 1040px);
-    margin-inline: auto;
+    margin-inline: 0;
     padding: 0;
     border-radius: 0;
     background: transparent;
@@ -133,11 +133,14 @@
   .editorial-stage .legal-content a { color: var(--editorial-deep-orange); text-underline-offset: 3px; }
 }
 
-/* The full-width hero and its desktop header share an outer gutter. */
+/* Keep the header and the content on the same grid across the desktop journey. */
 @media (min-width: 900px) {
-  .editorial-shell--home { --home-inline-gutter: clamp(40px, calc(18vw - 112px), min(8.5vw, 160px)); }
-  .editorial-shell--home .editorial-header .editorial-bar {
+  .editorial-shell { --site-inline-gutter: clamp(40px, calc(18vw - 112px), min(8.5vw, 160px)); }
+  .editorial-shell .editorial-header .editorial-bar {
     max-width: none;
-    padding-inline: var(--home-inline-gutter);
+    padding-inline: var(--site-inline-gutter);
+  }
+  .editorial-stage :is(.desktop-journey,.desktop-confirmation,.checkout-stage) {
+    --journey-gutter: var(--site-inline-gutter);
   }
 }
