@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const WHATSAPP_NUMBER = "523314609228";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp-contact";
 
 export function FloatingSupport() {
   const pathname = usePathname();

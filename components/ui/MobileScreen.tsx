@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import "./desktop-question.css";
 
 const questionScreens = ["f02", "f03", "f05", "f07"];
+const desktopScreens = [...questionScreens, "f04", "f06", "f06b", "f08", "f09"];
 
 export function MobileScreen({ children, className = "", fullViewport = false, fitViewport = false }: { children: ReactNode; className?: string; fullViewport?: boolean; fitViewport?: boolean }) {
   if (fullViewport) return <main className={`mobile-screen mobile-screen--full ${className}`}>{children}</main>;
   const desktopQuestion = questionScreens.includes(className);
   return (
-    <div className={`mobile-stage${fitViewport ? " mobile-stage--fitted" : ""}${desktopQuestion ? " desktop-question" : ""}${className === "f12" ? " desktop-journey" : ""}`}>
+    <div className={`mobile-stage${fitViewport ? " mobile-stage--fitted" : ""}${desktopQuestion ? " desktop-question" : ""}${desktopScreens.includes(className) ? " desktop-journey" : ""}${className === "f12" ? " desktop-confirmation" : ""}`}>
       <div className="mobile-sizer">
         {desktopQuestion && (
           <aside className="desktop-question-context" aria-label="Sobre el proceso de agenda">
