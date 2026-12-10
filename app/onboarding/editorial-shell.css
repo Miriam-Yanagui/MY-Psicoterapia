@@ -31,7 +31,16 @@
 @media (min-width:900px) and (max-height:660px) {
   .editorial-stage .desktop-journey .f09 .f09-card{padding-block:26px;align-content:start}
   .editorial-stage .desktop-journey .f09 .calendar-days{grid-auto-rows:34px;row-gap:2px}
-  .editorial-stage .desktop-journey .f09 .f09-options::before{min-height:clamp(82px,17dvh,112px)}
+  .editorial-stage .desktop-journey .f09 .f09-options::before{min-height:clamp(72px,14dvh,94px)}
+  .editorial-stage .desktop-journey .f09 .time-slots{row-gap:6px}
+  .editorial-stage .desktop-journey .f06 .f06-card{padding-block:26px;row-gap:10px}
+  .editorial-stage .desktop-journey .f06 .f06-portrait{max-height:64dvh}
+}
+@media (min-width:900px) {
+  /* These screens can grow past the viewport, including when the card form loads. */
+  body:has(.editorial-shell--document-scroll){height:auto;overflow:visible}
+  .editorial-shell--document-scroll .editorial-stage :is(.mobile-stage,.checkout-stage){overflow:visible}
+  .editorial-shell--document-scroll .checkout-stage .checkout-payment-flow{scroll-margin-top:20px}
 }
 @media (min-width:900px) {
   .editorial-stage .desktop-journey .f06b .screen-lift > .f06b-panel{background:linear-gradient(135deg,#29170e45,#29170e12),url("/assets/testimonio-consultorio-v3.webp") center 65% / cover no-repeat}

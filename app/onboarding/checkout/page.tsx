@@ -162,7 +162,8 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const stage = checkoutStageRef.current;
-    if (!stage || !booking || checkoutStep !== "details" || reduced || revealStartedRef.current) return;
+    if (!stage || !booking || checkoutStep !== "details" || reduced || revealStartedRef.current
+        || window.matchMedia("(min-width: 900px)").matches) return;
     revealStartedRef.current = true;
     let frame: number | null = null;
     let cancelled = false;
@@ -199,6 +200,10 @@ export default function CheckoutPage() {
       const paymentSection = paymentSectionRef.current;
       if (!stage || !paymentSection) return;
 
+      if (window.matchMedia("(min-width: 900px)").matches) {
+        paymentSection.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+        return;
+      }
       const stageTop = stage.getBoundingClientRect().top;
       const targetTop = paymentSection.getBoundingClientRect().top - stageTop + stage.scrollTop - 16;
       if (reduced) {

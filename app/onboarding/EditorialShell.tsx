@@ -10,9 +10,10 @@ export function EditorialShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/onboarding/home";
   const isLegal = pathname === "/aviso-de-privacidad" || pathname === "/terminos";
+  const usesDocumentScroll = /^\/onboarding\/(miriam|schedule|checkout)$/.test(pathname);
   const index = pathname.endsWith("/schedule") ? 1 : /\/(checkout|confirmation)$/.test(pathname) ? 2 : isHome ? -1 : 0;
   return (
-    <div className={isHome ? "editorial-shell editorial-shell--home" : "editorial-shell"}>
+    <div className={`editorial-shell${isHome ? " editorial-shell--home" : ""}${usesDocumentScroll ? " editorial-shell--document-scroll" : ""}`}>
       <header className="editorial-header">
         <div className="editorial-bar">
           <Link href="/onboarding/home" className="editorial-identity" aria-label="MY Psicoterapia, inicio">
