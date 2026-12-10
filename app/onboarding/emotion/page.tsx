@@ -25,7 +25,10 @@ export default function EmotionPage() {
       <ScreenLift contentBottom={805} maxLift={40}>
       <ProgressDots active={2} />
       <section className="f03-card" aria-labelledby="emotion-title">
+        <div className="question-intro">
         <QuestionHeader>PREGUNTA 2 DE 4</QuestionHeader><h1 id="emotion-title">Hola, {displayName}.<br/>¿Cómo te has sentido<br/>últimamente?</h1>
+        </div>
+        <div className="question-responses">
         <div className="emotion-options">{emotions.map((emotion) => <EmotionOption key={emotion} emotion={emotion} selected={state.emotion === emotion} onSelect={() => dispatch({ type: "selectEmotion", emotion })} />)}</div>
         <FlowNav
           backHref={routes.name}
@@ -35,6 +38,7 @@ export default function EmotionPage() {
             router.push(routes.pause);
           }}
         />
+        </div>
       </section>
       </ScreenLift>
     </PageTransition>

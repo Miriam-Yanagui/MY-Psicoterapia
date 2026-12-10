@@ -38,8 +38,11 @@ export default function GoalsPage() {
       <ScreenLift contentBottom={780} maxLift={70}>
       <ProgressDots active={4} />
       <section className="f07-card" aria-labelledby="goals-title">
+        <div className="question-intro">
         <QuestionHeader>PREGUNTA 4 DE 4</QuestionHeader>
         <h1 id="goals-title">¿Qué te gustaría<br />encontrar en terapia?</h1>
+        </div>
+        <div className="question-responses">
         <div className="goal-options">{goals.map((goal) => { const selected = state.goals.includes(goal); return <GoalOption key={goal} value={goal} emoji={goalEmoji[goal]} selected={selected} disabled={false} onToggle={() => dispatch({ type: "toggleGoal", goal })} />; })}</div>
         <div className="f07-notes">
           <label className="f07-notes-label" htmlFor="goals-notes">Hay algo más que quiero contar</label>
@@ -51,6 +54,7 @@ export default function GoalsPage() {
           disabled={state.goals.length === 0}
           onContinue={() => router.push(routes.testimonial)}
         />
+        </div>
       </section>
       </ScreenLift>
     </motion.div>

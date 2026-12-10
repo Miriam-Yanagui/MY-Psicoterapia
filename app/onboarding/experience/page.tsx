@@ -23,14 +23,18 @@ export default function ExperiencePage() {
       <ScreenLift contentBottom={805} maxLift={40}>
       <ProgressDots active={3} />
       <section className="f05-card" aria-labelledby="experience-title">
+        <div className="question-intro">
         <QuestionHeader>PREGUNTA 3 DE 4</QuestionHeader>
         <h1 id="experience-title">¿Qué tan familiar<br />te resulta la terapia?</h1>
+        </div>
+        <div className="question-responses">
         <div className="experience-options">{experiences.map((experience) => <ExperienceOption key={experience} value={experience} selected={state.therapyExperience === experience} onSelect={() => dispatch({ type: "selectExperience", experience })} />)}</div>
         <FlowNav
           backHref={routes.pause}
           disabled={!state.therapyExperience}
           onContinue={() => router.push(routes.goals)}
         />
+        </div>
       </section>
       </ScreenLift>
     </PageTransition>
