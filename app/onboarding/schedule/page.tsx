@@ -271,7 +271,9 @@ export default function SchedulePage() {
         canGoNext={canGoNext}
       />
       {hasNoAvailability && <p className="f09-no-slots" style={{ textAlign: "center", fontSize: 11, color: "var(--color-support)", margin: "8px 0 0" }}>No hay horarios disponibles este mes.</p>}
+      <div className="f09-options">
       <p className="f09-slots-label">HORARIOS DISPONIBLES</p>
+      {availability.status === "ready" && slots.length === 0 && <p className="f09-slot-prompt">{hasNoAvailability ? "Consulta otro mes para buscar horarios." : "Selecciona una fecha disponible para ver los horarios."}</p>}
       <div className="time-slots">{slots.map((slot) => {
         const displayTime = slotTime(slot);
         return <TimeSlot key={slot.id} time={displayTime} selected={time === displayTime} onSelect={() => selectTime(displayTime)} />;
@@ -285,6 +287,7 @@ export default function SchedulePage() {
       />
       {holdError && <p className="f09-error" role="alert" style={{ position: "absolute", left: 25, top: 620, width: 278, margin: 0, color: "#a62d19", fontSize: 9, fontWeight: 700, lineHeight: 1.2, textAlign: "center" }}>{holdError}</p>}
       {!holdError && <p className="f09-note">{availability.status === "loading" ? "Consultando disponibilidad…" : availability.status === "error" ? "No pudimos cargar los horarios · Intenta de nuevo" : holdState === "pending" ? "Reservando tu horario…" : "Disponibilidad actualizada desde la agenda"}</p>}
+      </div>
     </section>
     </ScreenLift>
     </motion.div>

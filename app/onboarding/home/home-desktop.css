@@ -47,6 +47,7 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 15%;
+    transform: scaleX(-1);
   }
   .f01-curve-wrap { display: none; }
   .f01 .f01-content {

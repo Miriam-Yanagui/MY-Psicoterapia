@@ -6,9 +6,11 @@ import { CookieNotice } from "@/components/legal/CookieNotice";
 import { MetaHomePageView } from "@/components/analytics/MetaHomePageView";
 import { FunnelTracker } from "@/components/analytics/FunnelTracker";
 import { FloatingSupport } from "@/components/support/FloatingSupport";
+import { EditorialShell } from "./onboarding/EditorialShell";
 import { LANDING_DESCRIPTION, LANDING_TITLE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import "./checkout.css";
+import "./desktop-journey.css";
 import "./desktop-confirmation.css";
 
 const manrope = localFont({ src: "../public/assets/manrope-variable.ttf", variable: "--font-manrope", weight: "200 800", display: "swap" });
@@ -32,5 +34,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body className={`${manrope.variable} ${bethany.variable}`}><UiClickSound /><OnboardingProvider>{children}</OnboardingProvider><FloatingSupport /><CookieNotice /><FunnelTracker /><MetaHomePageView /></body></html>;
+  return <html lang="es"><body className={`${manrope.variable} ${bethany.variable}`}><UiClickSound /><OnboardingProvider><EditorialShell>{children}</EditorialShell></OnboardingProvider><FloatingSupport /><CookieNotice /><FunnelTracker /><MetaHomePageView /></body></html>;
 }
