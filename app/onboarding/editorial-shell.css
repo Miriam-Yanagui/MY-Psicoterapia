@@ -144,3 +144,11 @@
     --journey-gutter: var(--site-inline-gutter);
   }
 }
+
+/* Desktop headings stay on the grid even before the entrance animation hydrates. */
+@media (min-width: 900px) {
+  .editorial-stage .desktop-question .mobile-screen > div,
+  .editorial-stage .desktop-journey .f08 > div {
+    transform: none !important;
+  }
+}
