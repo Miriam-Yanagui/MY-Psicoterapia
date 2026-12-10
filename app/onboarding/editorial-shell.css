@@ -135,7 +135,7 @@
 
 /* The full-width hero and its desktop header share an outer gutter. */
 @media (min-width: 900px) {
-  .editorial-shell--home { --home-inline-gutter: clamp(40px, 8.5vw, 160px); }
+  .editorial-shell--home { --home-inline-gutter: clamp(40px, calc(18vw - 112px), min(8.5vw, 160px)); }
   .editorial-shell--home .editorial-header .editorial-bar {
     max-width: none;
     padding-inline: var(--home-inline-gutter);
