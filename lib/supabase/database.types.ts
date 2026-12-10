@@ -216,6 +216,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      session_price_minor: { Args: { p_at?: string }; Returns: number }
       save_booking_intake: {
         Args: { p_booking_access_token_hash: string; p_name: string; p_emotion: string; p_therapy_experience: string; p_goals: string[]; p_goals_additional_notes: string | null }
         Returns: { result_status: string; result_code: string | null }[]

@@ -43,7 +43,10 @@ export function AppointmentSummary({ date, time, appointmentId, amountMinor, cur
       <div><dt>ESPECIALISTA</dt><dd>Psicóloga Miriam Yanagui</dd></div>
       <div><dt>MODALIDAD</dt><dd className="checkout-ticket-meet"><Image src="/assets/google-meet-lockup.svg" alt="Google Meet" width={108} height={14} /></dd></div>
       <div><dt>DURACIÓN</dt><dd>50 minutos</dd></div>
-      <div><dt>TOTAL</dt><dd className="checkout-ticket-total">${(amountMinor / 100).toLocaleString("es-MX")} {currency}</dd></div>
+      <div><dt>{amountMinor === 60000 ? "TOTAL · PROMO DICIEMBRE" : "TOTAL"}</dt><dd className="checkout-ticket-total">
+        {amountMinor === 60000 && <><del className="checkout-ticket-previous" aria-label="Antes 800 pesos">$800</del>{" "}</>}
+        ${(amountMinor / 100).toLocaleString("es-MX")} {currency}
+      </dd></div>
     </dl>
     <div className="checkout-ticket-rule checkout-ticket-rule--lower" />
     <div className="checkout-card-payment">

@@ -52,3 +52,4 @@
 .checkout-check:checked{background:var(--color-warm-white)}
 .checkout-check:checked::after{border-color:#bf381c}
 .checkout-check:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.checkout-ticket-previous{color:var(--color-support);font-size:.8em;font-weight:650}
