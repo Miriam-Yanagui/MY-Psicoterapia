@@ -126,7 +126,7 @@
   .desktop-journey .f09 .f09-card { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); }
   .desktop-journey .f09 .f09-card > * { grid-column: 1; }
   .desktop-journey .f09 .f09-meet { justify-content: start; height: 22px; font-size: 13px; }
-  .desktop-journey .f09 .calendar-header { grid-template-columns: 44px minmax(0,1fr) 44px; min-height: 43px; margin-top: 8px; }
+  .desktop-journey .f09 .calendar-header { grid-template-columns: 44px minmax(0,1fr) 44px; min-height: 43px; }
   .desktop-journey .f09 .calendar-header strong { font-size: 15px; }
   .desktop-journey .f09 .calendar-week { text-align: center; font-size: 13px; }
   .desktop-journey .f09 .calendar-days { grid-auto-rows: 38px; }
@@ -267,9 +267,9 @@
   .desktop-journey .f09 .f09-card > #schedule-title { grid-column: 1 / -1; }
   .desktop-journey .f09 #schedule-title br { display: none; }
   .desktop-journey .f09 .f09-card > .f09-options {
-    grid-column: 2; grid-row: 3 / span 4;
+    grid-column: 2; grid-row: 4 / span 3;
     display: grid; justify-items: start; align-content: start;
-    min-width: 0; gap: 12px; padding-top: 4px;
+    min-width: 0; gap: 12px;
   }
   .desktop-journey .f09 .f09-options > * {
     position: relative !important; inset: auto !important; width: auto; height: auto;
