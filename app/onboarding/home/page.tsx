@@ -1,9 +1,25 @@
 /* eslint-disable @next/next/no-img-element -- Local, pre-compressed WebP sources preserve art direction and avoid runtime transforms. */
 import Link from "next/link";
+import { Suspense } from "react";
 import { MobileScreen } from "@/components/ui/MobileScreen";
 import { ScreenLift } from "@/components/ui/ScreenLift";
 import { routes } from "@/lib/flow";
+import { readSessionPrice } from "@/lib/session-price";
 import "./home-desktop.css";
+
+export const dynamic = "force-dynamic";
+
+async function HomeOffer() {
+  const amount = await readSessionPrice();
+  const promo = amount === 60000;
+  return <>
+    <p className="f01-aux">{promo ? "Prepárate con calma para las reuniones familiares." : "4 preguntas · menos de 1 minuto · para agendar"}</p>
+    <p className="f01-payment">
+      {promo ? <>Promo de diciembre · <del aria-label="Antes 800 pesos">$800</del>{" "}<strong>$600 MXN</strong> · 50 min</>
+        : amount === 80000 ? <>Pago con tarjeta · <strong>$800 MXN</strong> · 50 minutos</> : "Consulta el precio al reservar · 50 minutos"}
+    </p>
+  </>;
+}
 
 export default function HomePage() {
   return (
@@ -51,10 +67,9 @@ export default function HomePage() {
                 <path d="M3 9h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
-            <p className="f01-aux">4 preguntas · menos de 1 minuto · para agendar</p>
-            <p className="f01-payment">
-              Pago con tarjeta · <strong>$800 MXN</strong> · 50 minutos
-            </p>
+            <Suspense fallback={<p className="f01-payment">Pago con tarjeta · 50 minutos</p>}>
+              <HomeOffer />
+            </Suspense>
             <div className="f01-legal-links f01-legal-home">
               <Link href="/aviso-de-privacidad" prefetch={false}>Privacidad</Link>
               <i aria-hidden="true">·</i>

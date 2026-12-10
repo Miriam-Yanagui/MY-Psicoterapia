@@ -25,7 +25,7 @@ export default function TermsPage() {
     <p>El recorrido inicial ayuda a organizar una reservación. Sus mensajes son informativos: no constituyen diagnóstico, evaluación clínica, consejo médico ni atención psicológica de emergencia. La relación terapéutica y sus alcances se explicarán directamente durante el proceso profesional.</p>
 
     <h2>1. Honorarios y pago</h2>
-    <p>El honorario es de <strong>$800 MXN (ochocientos pesos mexicanos)</strong> por cada sesión de psicoterapia. El pago se realiza mediante la plataforma para confirmar el horario seleccionado. La cita queda confirmada únicamente después de que el proveedor de pagos autoriza la operación.</p>
+    <p>El honorario regular es de <strong>$800 MXN (ochocientos pesos mexicanos)</strong> por sesión de psicoterapia. Si hay una promoción aplicable, el total con descuento se muestra antes de pagar. El pago se realiza mediante la plataforma para confirmar el horario seleccionado. La cita queda confirmada únicamente después de que el proveedor de pagos autoriza la operación.</p>
 
     <h2>2. Cancelación y reprogramación</h2>
     <p>Las cancelaciones o solicitudes de reprogramación deberán realizarse con al menos <strong>24 horas de anticipación</strong>. Las cancelaciones fuera de ese plazo pueden conllevar el cobro de la sesión. Para solicitar un cambio, cancelar o aclarar un cobro, comunícate cuanto antes por WhatsApp al <a href="https://wa.me/526243167794">+52 624 316 7794</a>.</p>
